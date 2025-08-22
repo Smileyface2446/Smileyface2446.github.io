@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Testside</title>
+  <meta name="description" content="Rask HTML-testside" />
+  <style>
+    :root {
+      --bg: #0f172a; /* slate-900 */
+      --fg: #e2e8f0; /* slate-200 */
+      --muted: #94a3b8; /* slate-400 */
+      --card: #111827; /* gray-900 */
+      --accent: #4f46e5; /* indigo-600 */
+      --accent-2: #22c55e; /* green-500 */
+      --ring: rgba(79,70,229,.5);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc; /* slate-50 */
+        --fg: #0f172a; /* slate-900 */
+        --muted: #475569; /* slate-600 */
+        --card: #ffffff;
+        --accent: #4f46e5;
+        --accent-2: #16a34a;
+        --ring: rgba(79,70,229,.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(60rem 60rem at 10% -10%, rgba(79,70,229,.15), transparent),
+                  radial-gradient(50rem 50rem at 110% 10%, rgba(34,197,94,.12), transparent),
+                  var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 960px; margin: 0 auto; padding: 2rem; 
+    }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .brand { font-size: 1.25rem; font-weight: 700; letter-spacing: .2px; }
+    nav { display: flex; gap: .75rem; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    nav a:hover { color: var(--fg); }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), transparent), var(--card);
+      border: 1px solid rgba(148,163,184,.15);
+      border-radius: 1rem; padding: 1.25rem; box-shadow: 0 10px 30px rgba(0,0,0,.15);
+    }
+    h1 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.2; margin: 1.25rem 0 .5rem; }
+    p.lead { color: var(--muted); margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .btn {
+      appearance: none; border: 0; background: var(--accent); color: white; font-weight: 700; 
+      padding: .75rem 1rem; border-radius: .75rem; cursor: pointer; 
+      box-shadow: 0 8px 20px rgba(79,70,229,.35);
+      transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(79,70,229,.45); }
+    .btn:focus { outline: 3px solid var(--ring); outline-offset: 2px; }
+    .btn.secondary { background: var(--accent-2); box-shadow: 0 8px 20px rgba(34,197,94,.35); }
+    footer { margin-top: 3rem; color: var(--muted); font-size: .875rem; }
+    .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; background: rgba(148,163,184,.15); padding: .15rem .4rem; border-radius: .35rem; border: 1px solid rgba(148,163,184,.25); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">🔧 Testside</div>
+      <nav>
+        <a href="#">Hjem</a>
+        <a href="#seksjon">Seksjon</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Hei! Dette er en kjapp testside</h1>
+      <p class="lead">Minimal HTML, litt stil, og en bitteliten script-snutt for å teste ting raskt.</p>
+
+      <div class="grid" id="seksjon">
+        <section class="card">
+          <h2>Kom i gang</h2>
+          <p>Endre teksten her og trykk på knappen for å se en enkel interaksjon. Du kan også teste tastatursnarveien <span class="kbd">T</span>.</p>
+          <button class="btn" id="actionBtn">Klikk meg</button>
+          <button class="btn secondary" id="toggleTheme">Bytt bakgrunn</button>
+        </section>
+
+        <section class="card">
+          <h2>Info</h2>
+          <ul>
+            <li>Responsivt oppsett</li>
+            <li>Dark/Light-vennlig</li>
+            <li>Ingen eksterne avhengigheter</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>Kontakt</h2>
+          <p id="kontakt">Bare en demo – bytt ut innholdet med det du vil teste.</p>
+          <form onsubmit="event.preventDefault(); alert('Skjemademo – ingen innsending.');">
+            <label>
+              E-post
+              <input type="email" placeholder="deg@eksempel.no" required style="display:block;width:100%;padding:.6rem;margin-top:.25rem;border-radius:.5rem;border:1px solid rgba(148,163,184,.35);background:transparent;color:var(--fg)">
+            </label>
+            <div style="height:.75rem"></div>
+            <button class="btn" type="submit">Send</button>
+          </form>
+        </section>
+      </div>
+
+      <section class="card" style="margin-top:1rem">
+        <h2>Logg</h2>
+        <pre id="log" style="white-space:pre-wrap;margin:0;">Klar…</pre>
+      </section>
+    </main>
+
+    <footer>
+      <p>Laget for en rask test. Endre hva du vil – alt er i én fil.</p>
+    </footer>
+  </div>
+
+  <script>
+    const log = document.getElementById('log');
+    const btn = document.getElementById('actionBtn');
+    const toggle = document.getElementById('toggleTheme');
+
+    function write(msg){
+      const ts = new Date().toLocaleTimeString();
+      log.textContent = `[${ts}] ${msg}\n` + log.textContent;
+    }
+
+    btn.addEventListener('click', () => {
+      write('Knappen ble klikket!');
+    });
+
+    toggle.addEventListener('click', () => {
+      const useAlt = document.body.dataset.altbg === '1';
+      document.body.dataset.altbg = useAlt ? '0' : '1';
+      document.body.style.background = useAlt
+        ? 'radial-gradient(60rem 60rem at 10% -10%, rgba(79,70,229,.15), transparent), radial-gradient(50rem 50rem at 110% 10%, rgba(34,197,94,.12), transparent), var(--bg)'
+        : 'radial-gradient(60rem 60rem at 10% -10%, rgba(34,197,94,.15), transparent), radial-gradient(50rem 50rem at 110% 10%, rgba(79,70,229,.12), transparent), var(--bg)';
+      write('Bakgrunn byttet.');
+    });
+
+    // Tastatursnarvei: T for å trigge knappen
+    document.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 't') {
+        btn.click();
+      }
+    });
+  </script>
+</body>
+</html>
